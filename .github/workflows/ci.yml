@@ -98,7 +98,7 @@ jobs:
   cargo-test:
     name: cargo test
     needs: [cancel-previous-runs, get-fuel-core-version]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         include:
