@@ -98,7 +98,7 @@ jobs:
   cargo-test:
     name: cargo test
     needs: [cancel-previous-runs, get-fuel-core-version]
-    runs-on: warp-ubuntu-latest-x64-4x
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         include:
@@ -112,7 +112,7 @@ jobs:
           toolchain: ${{ env.RUST_VERSION }}
       - uses: Swatinem/rust-cache@v2
         with:
-          cache-provider: "warpbuild"
+          cache-provider: "github"
           key: "test${{ matrix.args }}"
       - name: Install fuel-core for tests
         run: |
