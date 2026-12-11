@@ -47,7 +47,7 @@ jobs:
         with:
           toolchain: stable
       - name: Install Cargo.toml linter
-        uses: baptiste0928/cargo-install@v1
+        uses: baptiste0928/cargo-install@v3
         with:
           crate: cargo-toml-lint
           version: "0.1"
@@ -68,7 +68,7 @@ jobs:
 
   cargo-verifications:
     needs: [cancel-previous-runs]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         include:
@@ -98,7 +98,7 @@ jobs:
   cargo-test:
     name: cargo test
     needs: [cancel-previous-runs, get-fuel-core-version]
-    runs-on: warp-ubuntu-latest-x64-4x
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         include:
@@ -112,7 +112,7 @@ jobs:
           toolchain: ${{ env.RUST_VERSION }}
       - uses: Swatinem/rust-cache@v2
         with:
-          cache-provider: "warpbuild"
+          cache-provider: "github"
           key: "test${{ matrix.args }}"
       - name: Install fuel-core for tests
         run: |
@@ -145,7 +145,7 @@ jobs:
       - cargo-verifications
       - cargo-test
     if: github.event_name == 'release' && github.event.action == 'published'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
@@ -196,12 +196,12 @@ jobs:
     strategy:
       matrix:
         job:
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             platform: linux
             target: x86_64-unknown-linux-gnu
             target_suffix: linux_amd64
             cross_image: x86_64-linux-gnu
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             platform: linux
             target: aarch64-unknown-linux-gnu
             target_suffix: linux_arm64
@@ -278,7 +278,7 @@ jobs:
 
       - name: Use Cross
         if: steps.check_binary.outputs.has_binary == 'true'
-        uses: baptiste0928/cargo-install@v1
+        uses: baptiste0928/cargo-install@v3
         with:
           crate: cross
           cache-key: "${{ matrix.job.target }}"
