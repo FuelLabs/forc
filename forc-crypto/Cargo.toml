@@ -4,7 +4,7 @@ name = "forc-crypto"
 # - Remove path dependencies
 # - Update CHANGELOG.md.
 # - Create "forc-crypto-0.71.x" git tag.
-version = "0.71.1"
+version = "0.71.2"
 description = "A `forc` plugin for handling various cryptographic operations and conversions."
 edition = "2021"
 authors.workspace = true
