@@ -1,3 +1,9 @@
+# 0.71.4 (December 16th, 2026)
+
+### Changed
+
+- deps: update compatibility to `sway` 0.73.1
+
 # 0.71.3 (April 7th, 2026)
 
 ### Changed

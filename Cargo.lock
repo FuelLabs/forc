@@ -3709,9 +3709,9 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
 name = "forc"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e674b086efb5c45cdaba5f1aeace5b47c28bb1b8e23541cf7bd1d718c4589a92"
+checksum = "e4ebc159d16554e81ec0e6fb4096b6aaebc14566b3cadd02a51563499d77b464"
 dependencies = [
  "annotate-snippets",
  "ansiterm",
@@ -3747,7 +3747,7 @@ dependencies = [
 
 [[package]]
 name = "forc-client"
-version = "0.71.6"
+version = "0.71.7"
 dependencies = [
  "ansiterm",
  "anyhow",
@@ -3802,7 +3802,7 @@ dependencies = [
 
 [[package]]
 name = "forc-crypto"
-version = "0.71.1"
+version = "0.71.2"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -3833,9 +3833,9 @@ dependencies = [
 
 [[package]]
 name = "forc-debug"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "924a9842fa55ef28bce1c86b0094b4dec35112feffd6944c7866c243758fc31f"
+checksum = "12ef1a0c1a8dae4237248b68abab192b850cd32b203dae4cb307b6788b76e5b2"
 dependencies = [
  "anyhow",
  "clap",
@@ -3865,7 +3865,7 @@ dependencies = [
 
 [[package]]
 name = "forc-node"
-version = "0.71.3"
+version = "0.71.4"
 dependencies = [
  "anyhow",
  "clap",
@@ -3895,9 +3895,9 @@ dependencies = [
 
 [[package]]
 name = "forc-pkg"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "88a1ddbd0a73f4c7a0ab31f921fa6a8a41706a00ffd3c191e98d5b15b25537f8"
+checksum = "4497d20cbe4f4e9a6202f5edbb3c3fb8fc9ed69e395621a42932d78be7f0cceb"
 dependencies = [
  "ansiterm",
  "anyhow",
@@ -3939,9 +3939,9 @@ dependencies = [
 
 [[package]]
 name = "forc-test"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f26d291cf75d3fb112623831f1c4530d766e073f39d98278d1655d2efd85d406"
+checksum = "3f0c67db8c5fbe300715acfd05674b726c71ad4cc185c9f4dc9c01e1bd05170b"
 dependencies = [
  "anyhow",
  "forc-pkg",
@@ -3985,9 +3985,9 @@ dependencies = [
 
 [[package]]
 name = "forc-tx"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bbbed93029d40059f125fcda785e2e208c40589670c818080250343a142f8c76"
+checksum = "943be3704bd57e8a6eadd3d3b4ac1d33e1dcc1900bfb6e7630ae4250fdf7f3df"
 dependencies = [
  "anyhow",
  "clap",
@@ -4003,9 +4003,9 @@ dependencies = [
 
 [[package]]
 name = "forc-util"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e36c968a4215d9ba20db94714e3d89f7031302f653c416d2c6b91cdfef63b828"
+checksum = "ee032ec27882e1955b9dba39f3e5c4b50a3c7b56fbd4d4e581f8f218018974b2"
 dependencies = [
  "annotate-snippets",
  "ansiterm",
@@ -10197,9 +10197,9 @@ checksum = "734676eb262c623cec13c3155096e08d1f8f29adce39ba17948b18dad1e54142"
 
 [[package]]
 name = "sway-ast"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "46f198e843bded24acdc0135aa40327bd9eab9d1408d13971a29fc5625fa1875"
+checksum = "0cdcec6fc9b086794a5e65d6413e633a4b3bb3c6b928301969223fff255efa02"
 dependencies = [
  "extension-trait",
  "num-bigint",
@@ -10211,9 +10211,9 @@ dependencies = [
 
 [[package]]
 name = "sway-core"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "878bde1c29eb713748697605881db13591adcd9461ca80dd4ef37db67079beda"
+checksum = "f1c269ddb563f337dbffe79ac0fe3315383710a888133f3fe6330cc6cb6690ea"
 dependencies = [
  "clap",
  "dirs 5.0.1",
@@ -10259,9 +10259,9 @@ dependencies = [
 
 [[package]]
 name = "sway-error"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6a15a691a55578f25990996c171936435d2bf104b03895eb49c080faf59161c0"
+checksum = "f9dad7e90ca26cb8c63875ca40bc996c397f84815916e12da4aea1f19358a3c5"
 dependencies = [
  "either",
  "in_definite",
@@ -10274,9 +10274,9 @@ dependencies = [
 
 [[package]]
 name = "sway-features"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "631900f4d850c4453098fde8e32906b84f0d99901880c3a9f799d4296d4350c8"
+checksum = "da2484fe4b1e610ae1f58e87c0a45d8557b682cb9f0c628ab827b999b9acb8be"
 dependencies = [
  "clap",
  "paste",
@@ -10286,9 +10286,9 @@ dependencies = [
 
 [[package]]
 name = "sway-ir"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09b7eee98d237871ccbce372994cfd84e39e406f6df08f198a52fc0dadd95067"
+checksum = "2e31971acffffac4741b91b38e8180a4d3d2fc73b1c04bd03d235c7d73be1d87"
 dependencies = [
  "anyhow",
  "clap",
@@ -10310,9 +10310,9 @@ dependencies = [
 
 [[package]]
 name = "sway-ir-macros"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "066a58613acd0e596b21c3802654fa6122af66c0d6870750025943ccdae70a4c"
+checksum = "bfafabfa90d9a7b3945bdb68c314336dbea48cc50e4cfbd6bb160f6d72fd29d0"
 dependencies = [
  "itertools 0.13.0",
  "proc-macro2",
@@ -10322,9 +10322,9 @@ dependencies = [
 
 [[package]]
 name = "sway-parse"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c9041faa442ef3a8742945a227685efc1efe871adbd3a6e2f95913d8102d602"
+checksum = "368fa211d83984df3317a1ecf77d3b6a59361b22e56b5b8991743e54a991c41f"
 dependencies = [
  "extension-trait",
  "num-bigint",
@@ -10341,9 +10341,9 @@ dependencies = [
 
 [[package]]
 name = "sway-types"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c119a454a40b96a5fef7d36f4f6d8ddbd4a585f090698485d0b888058cecc385"
+checksum = "67f04c3e4686d0670c410aa40ecdf5d3c5848923b704b2bda5aabe7af859d1aa"
 dependencies = [
  "fuel-asm",
  "fuel-crypto",
@@ -10362,9 +10362,9 @@ dependencies = [
 
 [[package]]
 name = "sway-utils"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ce046cd3806c437754018cfe52329e4392201f815e4ce578e84fa10acaf5daff"
+checksum = "18e68b1e12c96da028be30a0844e0f16679e20be429c72512d40a44c03ebdbfe"
 dependencies = [
  "serde",
  "walkdir",
@@ -10372,9 +10372,9 @@ dependencies = [
 
 [[package]]
 name = "swayfmt"
-version = "0.72.1"
+version = "0.73.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "63f2d588efccde049c7c4ee42b40417ec8f205d2743be83205d303a30ac119ed"
+checksum = "df12980d65dd05cf6523f7b3ff6a4a3b4adc8cc38a963c548e1c13ef1bb98c10"
 dependencies = [
  "anyhow",
  "forc-tracing 0.71.1",
