@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches:
-      - master
+      - main
   pull_request:
   release:
     types: [published]
@@ -55,7 +55,7 @@ jobs:
         run: git ls-files | grep Cargo.toml$ | xargs --verbose -n 1 cargo-toml-lint
       - name: Notify if Job Fails
         uses: ravsamhq/notify-slack-action@v2
-        if: always() && github.ref == 'refs/heads/master'
+        if: always() && github.ref == 'refs/heads/main'
         with:
           status: ${{ job.status }}
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -126,7 +126,7 @@ jobs:
           RUSTFLAGS: "-D warnings"
       - name: Notify if Job Fails
         uses: ravsamhq/notify-slack-action@v2
-        if: always() && github.ref == 'refs/heads/master'
+        if: always() && github.ref == 'refs/heads/main'
         with:
           status: ${{ job.status }}
           token: ${{ secrets.GITHUB_TOKEN }}

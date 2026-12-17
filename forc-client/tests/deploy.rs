@@ -680,11 +680,14 @@ fn test_deploy_interactive_missing_wallet() -> Result<(), rexpect::error::Error>
     let (mut node, port) = run_node();
     let node_url = format!("http://127.0.0.1:{port}/v1/graphql");
 
-    // Spawn the forc-deploy binary using cargo run
+    // Spawn the `forc-deploy` binary that Cargo has built for this test.
+    // Running it through `cargo run` would build it once more, in another
+    // profile, within the timeout of the first expectation.
     let project_dir = test_data_path().join("standalone_contract");
     let mut process = spawn(
         &format!(
-            "cargo run --bin forc-deploy -- --node-url {node_url} -p {}",
+            "{} --node-url {node_url} -p {}",
+            env!("CARGO_BIN_EXE_forc-deploy"),
             project_dir.display()
         ),
         Some(300000),
