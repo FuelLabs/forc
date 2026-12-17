@@ -110,7 +110,6 @@ date = "2026-12-17"
 fuel-core = "0.48.0"
 fuel-core-types = "0.48.0"
 
-
 [[releases]]
 crate = "forc-client"
 version = "0.71.7"
@@ -118,4 +117,3 @@ date = "2026-12-17"
 sway = "0.73.1"
 fuel-core-types = "0.48.0"
 fuels-rs = "0.77.0"
-
