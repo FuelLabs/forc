@@ -96,3 +96,10 @@ sway = "0.72.1"
 fuel-core-types = "0.48.0"
 fuels-rs = "0.77.0"
 
+[[releases]]
+crate = "forc-crypto"
+version = "0.71.2"
+date = "2026-12-17"
+fuel-core-types = "0.48.0"
+fuels-rs = "0.77.0"
+
