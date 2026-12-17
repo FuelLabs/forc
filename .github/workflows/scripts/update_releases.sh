@@ -68,9 +68,19 @@ FUEL_CORE_VERSION=""
 FUEL_CORE_TYPES_VERSION=""
 FUELS_VERSION=""
 
-if crate_depends_on "sway-core"; then
-    SWAY_VERSION=$(get_lock_version "sway-core")
-fi
+# All crates of the `sway` repository are released together, with one version.
+# So any of them that the crate depends on gives the Sway version.
+SWAY_CRATES=(
+    sway-core sway-features sway-types sway-utils
+    forc forc-debug forc-pkg forc-tx forc-util
+)
+
+for sway_crate in "${SWAY_CRATES[@]}"; do
+    if crate_depends_on "$sway_crate"; then
+        SWAY_VERSION=$(get_lock_version "$sway_crate")
+        break
+    fi
+done
 
 if crate_depends_on "fuel-core"; then
     FUEL_CORE_VERSION=$(get_lock_version "fuel-core")
@@ -91,7 +101,7 @@ fi
 
 # Skip if no relevant dependencies found
 if [ -z "$SWAY_VERSION" ] && [ -z "$FUEL_CORE_VERSION" ] && [ -z "$FUEL_CORE_TYPES_VERSION" ] && [ -z "$FUELS_VERSION" ]; then
-    status "Skipping" "$CRATE_NAME has no tracked dependencies (sway-core, fuel-core, fuel-core-types, fuels-rs)"
+    status "Skipping" "$CRATE_NAME has no tracked dependencies (sway, fuel-core, fuel-core-types, fuels-rs)"
     exit 0
 fi
 
