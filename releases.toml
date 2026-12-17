@@ -103,3 +103,10 @@ date = "2026-12-17"
 fuel-core-types = "0.48.0"
 fuels-rs = "0.77.0"
 
+[[releases]]
+crate = "forc-node"
+version = "0.71.4"
+date = "2026-12-17"
+fuel-core = "0.48.0"
+fuel-core-types = "0.48.0"
+
