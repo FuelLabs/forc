@@ -33,7 +33,8 @@ pub struct Command {
     /// Hex string of data to input to script.
     #[clap(short, long)]
     pub data: Option<String>,
-    /// Only craft transaction and print it out.
+    /// Only craft and print the transaction without sending or executing it on the node.
+    /// Unlike `--simulate`, this does not execute the script or return receipts.
     #[clap(long)]
     pub dry_run: bool,
     /// Pretty-print the outputs from the node.
