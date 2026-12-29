@@ -70,11 +70,22 @@ pub(crate) fn request_new_password() -> String {
 
     let confirmation = rpassword::prompt_password("Please confirm your password: ").unwrap();
 
-    if password != confirmation {
-        println_warning("Passwords do not match -- try again!");
+    if let Err(e) = validate_new_password(&password, &confirmation) {
+        println_warning(&format!("{e} -- try again!"));
         std::process::exit(1);
     }
     password
+}
+
+/// Checks that a newly entered password is not empty and matches its confirmation.
+fn validate_new_password(password: &str, confirmation: &str) -> Result<()> {
+    if password.is_empty() {
+        bail!("Password cannot be empty");
+    }
+    if password != confirmation {
+        bail!("Passwords do not match");
+    }
+    Ok(())
 }
 
 /// Print a string to an alternate screen, so the string isn't printed to the terminal.
@@ -188,6 +199,23 @@ mod tests {
     const INPUT_NOP: &[u8; 1] = b"\n";
     const INPUT_YES: &[u8; 2] = b"y\n";
     const INPUT_NO: &[u8; 2] = b"n\n";
+
+    #[test]
+    fn validate_new_password_rejects_empty_password() {
+        let err = validate_new_password("", "").unwrap_err();
+        assert_eq!(err.to_string(), "Password cannot be empty");
+    }
+
+    #[test]
+    fn validate_new_password_rejects_mismatch() {
+        let err = validate_new_password("password", "different").unwrap_err();
+        assert_eq!(err.to_string(), "Passwords do not match");
+    }
+
+    #[test]
+    fn validate_new_password_accepts_matching_password() {
+        assert!(validate_new_password("password", "password").is_ok());
+    }
 
     /// Represents the possible serialized states of a wallet.
     /// Used primarily for simulating wallet creation and serialization processes.
