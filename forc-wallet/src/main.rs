@@ -136,6 +136,10 @@ EXAMPLES:
     # Transfer 1 token of the base asset id to an address at the gas price of 1.
     forc wallet account 0 transfer --to 0x0b8d0f6a7f271919708530d11bdd9398205137e012424b611e9d97118c180bea
     --amount 1 --asset-id 0x0000000000000000000000000000000000000000000000000000000000000000 --gas-price 1
+
+    # Transfer 1 token of the base asset id to account 1 of the same wallet.
+    forc wallet account 0 transfer --to-account 1
+    --amount 1 --asset-id 0x0000000000000000000000000000000000000000000000000000000000000000
 "#;
 
 #[tokio::main]
@@ -165,4 +169,39 @@ async fn run() -> Result<()> {
         Command::Balance(balance) => balance::cli(&ctx, &balance).await?,
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use clap::error::ErrorKind;
+
+    const ADDRESS: &str = "0x0b8d0f6a7f271919708530d11bdd9398205137e012424b611e9d97118c180bea";
+    const ASSET: &str = "0x0000000000000000000000000000000000000000000000000000000000000000";
+
+    fn parse_transfer(destination: &[&str]) -> Result<App, clap::Error> {
+        let mut args = vec!["forc-wallet", "account", "0", "transfer"];
+        args.extend_from_slice(destination);
+        args.extend_from_slice(&["--amount", "1", "--asset-id", ASSET]);
+        App::try_parse_from(args)
+    }
+
+    #[test]
+    fn transfer_accepts_address_or_account_index() {
+        assert!(parse_transfer(&["--to", ADDRESS]).is_ok());
+        assert!(parse_transfer(&["--to-account", "0"]).is_ok());
+        assert!(parse_transfer(&["--to-account", "1"]).is_ok());
+    }
+
+    #[test]
+    fn transfer_rejects_invalid_destinations() {
+        let missing = parse_transfer(&[]).unwrap_err();
+        assert_eq!(missing.kind(), ErrorKind::MissingRequiredArgument);
+
+        let both = parse_transfer(&["--to", ADDRESS, "--to-account", "1"]).unwrap_err();
+        assert_eq!(both.kind(), ErrorKind::ArgumentConflict);
+
+        assert!(parse_transfer(&["--to-account", "-1"]).is_err());
+        assert!(parse_transfer(&["--to-account", "abc"]).is_err());
+    }
 }

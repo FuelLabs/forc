@@ -89,8 +89,17 @@ pub(crate) struct Balance {
 #[derive(Debug, Args)]
 pub(crate) struct Transfer {
     /// The address of the account to transfer assets to.
+    ///
+    /// Either this or `--to-account` must be provided.
+    #[clap(
+        long,
+        required_unless_present = "to_account",
+        conflicts_with = "to_account"
+    )]
+    to: Option<Address>,
+    /// The index of an account in this wallet to transfer assets to, instead of an address.
     #[clap(long)]
-    to: Address,
+    to_account: Option<usize>,
     /// Amount (in u64) of assets to transfer.
     #[clap(long)]
     amount: u64,
@@ -440,19 +449,26 @@ pub(crate) async fn transfer_cli(
 ) -> Result<()> {
     use fuels::accounts::Account;
 
+    let destination = match (transfer.to, transfer.to_account) {
+        (Some(to), None) => to.to_string(),
+        (None, Some(to_account)) => format!("account {to_account}"),
+        _ => bail!("exactly one of --to or --to-account must be provided"),
+    };
     println!(
         "Preparing to transfer:\n  Amount: {}\n  Asset ID: 0x{}\n  To: {}\n",
-        transfer.amount, transfer.asset_id, transfer.to
+        transfer.amount, transfer.asset_id, destination
     );
     let provider = Provider::connect(&ctx.node_url).await?;
-
-    let to = transfer.to;
 
     let prompt = format!(
         "Please enter your wallet password to unlock account {acc_ix} and to initiate transfer: "
     );
     let password = rpassword::prompt_password(prompt)?;
-    let mut account = derive_account_unlocked(&ctx.wallet_path, acc_ix, &password, &provider)?;
+    let phrase = String::from_utf8(eth_keystore::decrypt_key(&ctx.wallet_path, &password)?)?;
+    let (mut account, to) = transfer_accounts_from_mnemonic(&phrase, acc_ix, &transfer, &provider)?;
+    if transfer.to_account.is_some() {
+        println!("Destination account address: {to}");
+    }
     account.set_provider(provider);
     println!("Transferring...");
 
@@ -490,6 +506,25 @@ pub(crate) async fn transfer_cli(
     );
 
     Ok(())
+}
+
+/// Derives the sending account and resolves the destination from the decrypted mnemonic phrase.
+fn transfer_accounts_from_mnemonic(
+    phrase: &str,
+    acc_ix: usize,
+    transfer: &Transfer,
+    provider: &Provider,
+) -> Result<(WalletUnlocked<PrivateKeySigner>, Address)> {
+    let derive = |index: usize| {
+        SecretKey::new_from_mnemonic_phrase_with_path(phrase, &get_derivation_path(index))
+    };
+    let to = match (transfer.to, transfer.to_account) {
+        (Some(to), None) => to,
+        (None, Some(to_account)) => PrivateKeySigner::new(derive(to_account)?).address(),
+        _ => bail!("exactly one of --to or --to-account must be provided"),
+    };
+    let account = WalletUnlocked::new(PrivateKeySigner::new(derive(acc_ix)?), provider.clone());
+    Ok((account, to))
 }
 
 /// A unique 64-bit hash is created from the wallet's ciphertext to use as a unique directory name.
@@ -609,5 +644,66 @@ mod tests {
         let plain_address =
             Address::from_str(address_hex).expect("failed to create Address from hex string");
         assert_eq!(format!("{:x}", plain_address), address_hex)
+    }
+
+    fn transfer_args(to: Option<&str>, to_account: Option<usize>) -> Transfer {
+        Transfer {
+            to: to.map(|addr| Address::from_str(addr).unwrap()),
+            to_account,
+            amount: 1,
+            asset_id: AssetId::zeroed(),
+            gas_price: None,
+            gas_limit: None,
+            maturity: None,
+        }
+    }
+
+    #[tokio::test]
+    async fn transfer_destination_from_address() {
+        let provider = mock_provider().await;
+        let address_hex = "978f983cf8210549fa92e23bff07d42e3108aa395cc961066d832e2e6a252900";
+        let transfer = transfer_args(Some(address_hex), None);
+        let (account, to) =
+            transfer_accounts_from_mnemonic(TEST_MNEMONIC, 0, &transfer, &provider).unwrap();
+        assert_eq!(format!("{:x}", to), address_hex);
+        assert_eq!(
+            format!("{:x}", account.address()),
+            "914504548bad3ad1e2c489be3af683ede849e286bee0a349644edebc91267bde"
+        );
+    }
+
+    #[tokio::test]
+    async fn transfer_destination_from_account_index() {
+        let provider = mock_provider().await;
+        let transfer = transfer_args(None, Some(1));
+        let (account, to) =
+            transfer_accounts_from_mnemonic(TEST_MNEMONIC, 0, &transfer, &provider).unwrap();
+
+        let secret_key =
+            SecretKey::new_from_mnemonic_phrase_with_path(TEST_MNEMONIC, &get_derivation_path(1))
+                .unwrap();
+        let expected = WalletUnlocked::new(PrivateKeySigner::new(secret_key), provider);
+        assert_eq!(to, expected.address());
+        assert_ne!(to, account.address());
+
+        let same = transfer_args(None, Some(0));
+        let (_, to_same) =
+            transfer_accounts_from_mnemonic(TEST_MNEMONIC, 0, &same, &mock_provider().await)
+                .unwrap();
+        assert_eq!(to_same, account.address());
+    }
+
+    #[tokio::test]
+    async fn transfer_destination_requires_exactly_one_target() {
+        let provider = mock_provider().await;
+        let address_hex = "978f983cf8210549fa92e23bff07d42e3108aa395cc961066d832e2e6a252900";
+        for transfer in [
+            transfer_args(None, None),
+            transfer_args(Some(address_hex), Some(1)),
+        ] {
+            assert!(
+                transfer_accounts_from_mnemonic(TEST_MNEMONIC, 0, &transfer, &provider).is_err()
+            );
+        }
     }
 }
